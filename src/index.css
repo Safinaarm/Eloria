@@ -1,0 +1,432 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  html.light body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+  html.dark body {
+    background-color: #141E33;
+    color: #F1F5F9;
+  }
+  h1, h2, h3, .font-serif {
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #141E33;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2C3E66;
+  border-radius: 4px;
+}
+html.light ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9A959;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Luxury card glows */
+.gold-glow {
+  box-shadow: 0 0 35px -5px rgba(201, 169, 89, 0.24);
+}
+.gold-glow-hover:hover {
+  box-shadow: 0 0 30px -5px rgba(201, 169, 89, 0.32);
+  border-color: rgba(201, 169, 89, 0.45);
+}
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF6E0 0%, #DABF87 50%, #C9A959 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.light .gold-gradient-text {
+  background: linear-gradient(135deg, #92400E 0%, #B48518 50%, #D97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hero section surface (light & dark) */
+.eloria-hero-surface {
+  background: linear-gradient(180deg, #f8fafc 0%, rgba(255, 251, 235, 0.45) 50%, #ffffff 100%);
+}
+
+html.dark .eloria-hero-surface {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.14), transparent 45%),
+    radial-gradient(circle at 82% 25%, rgba(201, 169, 89, 0.16), transparent 48%),
+    radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.12), transparent 52%),
+    linear-gradient(160deg, #16223C 0%, #1C2B4B 48%, #131D35 100%);
+}
+
+.eloria-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(218, 191, 135, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(218, 191, 135, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ThreeUI shader & landing page frame */
+.shader-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #141E33;
+}
+
+/* Mobile Safe Area */
+.safe-area-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Keyframe animations */
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulse-gold-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(201, 169, 89, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 42px rgba(201, 169, 89, 0.48);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse-slow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes qr-scan {
+  0%, 100% {
+    top: 8%;
+    opacity: 0.75;
+  }
+  50% {
+    top: 88%;
+    opacity: 1;
+  }
+}
+
+@keyframes bar-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float {
+  animation: float-subtle 4.5s ease-in-out infinite;
+}
+
+.animate-gold-pulse {
+  animation: pulse-gold-glow 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 26s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-reverse-slow 18s linear infinite;
+}
+
+.eloria-shimmer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.eloria-shimmer-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 246, 224, 0.14),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.eloria-shimmer-card:hover::after {
+  animation: shimmer-sweep 0.9s ease-out forwards;
+}
+
+.qr-scan-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A959, #10B981, #C9A959, transparent);
+  box-shadow: 0 0 8px rgba(201, 169, 89, 0.8);
+  animation: qr-scan 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.animate-bar-gradient {
+  background-size: 200% 200%;
+  animation: bar-shimmer 4s ease infinite;
+}
+
+/* Interactive Swipeable Carousel Track */
+.swipe-track {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.swipe-slide {
+  scroll-snap-align: start;
+}
+
+/* Scroll-triggered reveal animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 80ms; }
+.stagger-2 { transition-delay: 160ms; }
+.stagger-3 { transition-delay: 240ms; }
+.stagger-4 { transition-delay: 320ms; }
+.stagger-5 { transition-delay: 400ms; }
+
+/* Auto-scrolling marquee track for public favorites */
+@keyframes eloria-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.eloria-marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.eloria-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  padding: 0.75rem 0 1.25rem;
+  animation: eloria-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.eloria-marquee-viewport:hover .eloria-marquee-track,
+.eloria-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+/* 3D Book card styling */
+.eloria-book-stage {
+  perspective: 1200px;
+}
+
+.eloria-book-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  border-radius: 0.35rem 1.15rem 1.15rem 0.35rem;
+}
+
+.eloria-book-card:hover {
+  transform: translateY(-8px) rotateY(-8deg) rotateX(2deg);
+}
+
+.eloria-book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  border-radius: 0.35rem 0 0 0.35rem;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(218, 191, 135, 0.32) 38%,
+    rgba(0, 0, 0, 0.25) 75%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  box-shadow: inset -1px 0 3px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.eloria-book-pages-edge {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -7px;
+  width: 8px;
+  border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #f4ead2 0px,
+    #f4ead2 1px,
+    #d6c39b 2px
+  );
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  z-index: 0;
+}
+
+html.dark .eloria-book-pages-edge {
+  background: repeating-linear-gradient(
+    90deg,
+    #d7c59c 0px,
+    #d7c59c 1px,
+    #927d53 2px
+  );
+}
+
+/* 3D open-book modal & page-turn keyframes */
+@keyframes book-spread-open {
+  0% {
+    opacity: 0;
+    transform: perspective(1600px) rotateX(10deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1600px) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes page-turn-forward {
+  0% {
+    opacity: 0.35;
+    transform: perspective(1400px) rotateY(-65deg);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg);
+    transform-origin: left center;
+  }
+}
+
+@keyframes page-turn-backward {
+  0% {
+    opacity: 0.35;
+    transform: perspective(1400px) rotateY(65deg);
+    transform-origin: right center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg);
+    transform-origin: right center;
+  }
+}
+
+.animate-book-open {
+  animation: book-spread-open 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-page-next {
+  animation: page-turn-forward 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-page-prev {
+  animation: page-turn-backward 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.eloria-book-gutter {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.14) 48%,
+    rgba(0, 0, 0, 0.24) 50%,
+    rgba(0, 0, 0, 0.12) 52%,
+    transparent 100%
+  );
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eloria-eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 0.9s ease-in-out infinite;
+}

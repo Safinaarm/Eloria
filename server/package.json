@@ -1,0 +1,17 @@
+{
+  "name": "eloria-database-server",
+  "version": "1.0.0",
+  "description": "Backend API & Relational Database Server for Eloria Awards",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": ["database", "hosting", "eloria", "roles", "users"],
+  "author": "Eloria Team",
+  "license": "ISC"
+}
